@@ -1,0 +1,7 @@
+---
+# Tasks specific to the host named "example-hostname".
+# Rename this role directory to match the target machine's hostname (ansible_hostname).
+
+- name: Example host-specific task
+  ansible.builtin.debug:
+    msg: "Running host-specific tasks for {{ ansible_hostname }}"

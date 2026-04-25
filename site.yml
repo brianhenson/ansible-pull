@@ -6,3 +6,14 @@
 
   roles:
     - common
+
+  tasks:
+    - name: Check for host-specific role
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/roles/{{ ansible_hostname }}"
+      register: host_role
+
+    - name: Apply host-specific role if present
+      ansible.builtin.include_role:
+        name: "{{ ansible_hostname }}"
+      when: host_role.stat.exists

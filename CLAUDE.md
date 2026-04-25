@@ -54,6 +54,15 @@ host_vars/            # Variables scoped to specific hosts
 inventory/            # Inventory files (if used alongside ansible-pull)
 ```
 
+## Per-Hostname Roles
+
+`site.yml` always runs the `common` role, then checks if a role named after the host exists (`roles/<ansible_hostname>/`) and includes it if found. To add host-specific configuration:
+
+1. Create `roles/<exact-hostname>/tasks/main.yml` (hostname must match `ansible_hostname` on that machine).
+2. Add any host-specific tasks there — `common` always runs first.
+
+Use `ansible -m setup localhost | grep ansible_hostname` on the target to confirm the exact hostname value.
+
 ## Key Conventions
 
 - `site.yml` is the entrypoint called by `ansible-pull` on each node.
