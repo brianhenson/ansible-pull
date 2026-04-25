@@ -1,0 +1,8 @@
+---
+- name: Local machine configuration via ansible-pull
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - common

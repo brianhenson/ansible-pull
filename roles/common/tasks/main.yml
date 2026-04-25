@@ -1,0 +1,31 @@
+---
+- name: Update apt cache and upgrade packages
+  ansible.builtin.apt:
+    update_cache: true
+    upgrade: dist
+    cache_valid_time: 3600
+
+- name: Ensure user brian exists
+  ansible.builtin.user:
+    name: brian
+    state: present
+    shell: /bin/bash
+    create_home: true
+    groups: sudo
+    append: true
+
+- name: Add brianhenson GitHub SSH keys for brian
+  ansible.posix.authorized_key:
+    user: brian
+    state: present
+    key: https://github.com/brianhenson.keys
+
+- name: Schedule ansible-pull to run hourly at a random minute
+  ansible.builtin.cron:
+    name: ansible-pull
+    user: root
+    minute: "{{ 59 | random(seed=inventory_hostname) }}"
+    hour: "*"
+    job: >-
+      /usr/bin/ansible-pull -U git@github.com:brianhenson/ansible-pull.git
+      -C main site.yml >> /var/log/ansible-pull.log 2>&1
